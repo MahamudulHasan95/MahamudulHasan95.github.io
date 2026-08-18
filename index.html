@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Md. Mahamudul Hasan — Computer Science and Engineering, software development, IT support, robotics, AI, GIS and technical operations.">
+  <meta name="author" content="Md. Mahamudul Hasan">
+  <title>Md. Mahamudul Hasan | Portfolio</title>
+  <style>
+    :root{
+      --bg:#07111f;
+      --panel:#0d1a2b;
+      --panel2:#102238;
+      --text:#f4f8ff;
+      --muted:#a9b8ca;
+      --accent:#51d0ff;
+      --accent2:#8b7cff;
+      --line:rgba(255,255,255,.10);
+      --shadow:0 18px 48px rgba(0,0,0,.28);
+      --max:1160px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Arial,Helvetica,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(81,208,255,.12), transparent 28%),
+        radial-gradient(circle at 88% 8%, rgba(139,124,255,.12), transparent 30%),
+        var(--bg);
+      line-height:1.65;
+    }
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    .container{width:min(var(--max),92%);margin:auto}
+    .topbar{
+      position:sticky;top:0;z-index:50;
+      background:rgba(7,17,31,.86);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      min-height:70px;
+      display:flex;align-items:center;justify-content:space-between;
+      gap:24px;
+    }
+    .brand{font-weight:800;font-size:1.08rem;letter-spacing:.2px}
+    .brand b{color:var(--accent)}
+    .links{display:flex;align-items:center;gap:20px}
+    .links a{font-size:.9rem;color:var(--muted);font-weight:600}
+    .links a:hover{color:var(--text)}
+    .menu{
+      display:none;background:transparent;color:var(--text);
+      border:1px solid var(--line);border-radius:10px;padding:8px 11px
+    }
+    .hero{padding:88px 0 72px}
+    .hero-grid{
+      display:grid;grid-template-columns:1.3fr .7fr;
+      gap:60px;align-items:center;
+    }
+    .status{
+      display:inline-flex;align-items:center;gap:10px;
+      border:1px solid var(--line);
+      border-radius:999px;padding:8px 13px;
+      color:#c9d7e8;background:rgba(255,255,255,.035);
+      font-size:.88rem
+    }
+    .status i{
+      width:8px;height:8px;background:#52d879;border-radius:50%;
+      box-shadow:0 0 0 5px rgba(82,216,121,.12)
+    }
+    h1,h2,h3{line-height:1.15;margin-top:0}
+    h1{
+      font-size:clamp(3rem,7vw,5.6rem);
+      letter-spacing:-3px;margin:24px 0 17px
+    }
+    .accent{
+      background:linear-gradient(90deg,var(--accent),#b8a9ff);
+      -webkit-background-clip:text;background-clip:text;color:transparent
+    }
+    .hero p{
+      color:var(--muted);font-size:1.08rem;
+      max-width:760px;margin:0
+    }
+    .buttons{display:flex;gap:11px;flex-wrap:wrap;margin-top:27px}
+    .btn{
+      display:inline-flex;justify-content:center;align-items:center;
+      padding:12px 16px;border-radius:12px;
+      border:1px solid var(--line);
+      font-weight:700;font-size:.9rem;
+      transition:.18s;background:rgba(255,255,255,.02)
+    }
+    .btn:hover{transform:translateY(-2px);border-color:rgba(81,208,255,.45)}
+    .btn.primary{
+      color:#03111c;border-color:transparent;
+      background:linear-gradient(135deg,var(--accent),#5ca8ff)
+    }
+    .profile-card{
+      border:1px solid var(--line);
+      border-radius:26px;padding:16px;
+      background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+      box-shadow:var(--shadow)
+    }
+    .photo{
+      aspect-ratio:1/1;
+      border-radius:20px;overflow:hidden;
+      background:var(--panel)
+    }
+    .photo img{width:100%;height:100%;object-fit:cover}
+    .quick{
+      display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px
+    }
+    .quick div{
+      border:1px solid var(--line);border-radius:13px;padding:11px;
+      background:rgba(255,255,255,.025)
+    }
+    .quick small{display:block;color:var(--muted);font-size:.72rem;margin-bottom:3px}
+    .quick strong{font-size:.88rem}
+    section{padding:74px 0}
+    .head{
+      display:flex;justify-content:space-between;align-items:end;
+      gap:28px;margin-bottom:28px
+    }
+    .head h2{font-size:clamp(2rem,4vw,3rem);margin:0}
+    .head p{max-width:620px;color:var(--muted);margin:0}
+    .cards2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{
+      border:1px solid var(--line);
+      border-radius:19px;padding:23px;
+      background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.018))
+    }
+    .card h3{font-size:1.12rem;margin-bottom:8px}
+    .card p{color:var(--muted);font-size:.93rem;margin:0}
+    .skills{display:flex;flex-wrap:wrap;gap:9px}
+    .skill{
+      border:1px solid rgba(81,208,255,.20);
+      background:rgba(81,208,255,.07);
+      border-radius:999px;padding:8px 11px;
+      font-size:.84rem;font-weight:700;color:#d9f5ff
+    }
+    .timeline{display:grid;gap:14px}
+    .job{
+      display:grid;grid-template-columns:165px 1fr;gap:22px;
+      border:1px solid var(--line);border-radius:17px;padding:20px;
+      background:rgba(255,255,255,.023)
+    }
+    .job .date{font-size:.87rem;color:var(--accent);font-weight:800}
+    .job h3{margin:0 0 6px;font-size:1.06rem}
+    .job p{margin:0;color:var(--muted);font-size:.92rem}
+    .proj .label{color:var(--accent);font-weight:800;font-size:.72rem;letter-spacing:.14em}
+    .proj h3{margin-top:8px}
+    .stack{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}
+    .stack span{
+      font-size:.72rem;border-radius:8px;padding:5px 7px;
+      background:rgba(255,255,255,.045);color:#cfdae8
+    }
+    .achievement{display:flex;gap:13px}
+    .icon{
+      width:39px;height:39px;flex:0 0 39px;
+      display:grid;place-items:center;border-radius:11px;
+      border:1px solid rgba(81,208,255,.2);
+      background:rgba(81,208,255,.08)
+    }
+    .resume-panel{
+      display:grid;grid-template-columns:1fr 1fr;gap:16px
+    }
+    .resume-card{
+      border:1px solid var(--line);
+      border-radius:19px;padding:24px;
+      background:linear-gradient(180deg,rgba(81,208,255,.055),rgba(255,255,255,.015))
+    }
+    .resume-card p{color:var(--muted);font-size:.92rem}
+    .contact{
+      display:grid;grid-template-columns:1.1fr .9fr;gap:16px
+    }
+    .contact-list{display:grid;gap:9px}
+    .contact-item{
+      border:1px solid var(--line);border-radius:13px;padding:13px 14px;
+      background:rgba(255,255,255,.02)
+    }
+    .contact-item small{display:block;color:var(--muted);font-size:.73rem;margin-bottom:2px}
+    footer{
+      border-top:1px solid var(--line);
+      padding:27px 0 40px;color:var(--muted);font-size:.88rem
+    }
+    .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    @media(max-width:920px){
+      .hero-grid,.cards3,.contact,.resume-panel{grid-template-columns:1fr}
+      .cards2{grid-template-columns:1fr}
+      .profile-card{max-width:440px}
+      .head{align-items:flex-start;flex-direction:column}
+    }
+    @media(max-width:720px){
+      .menu{display:block}
+      .links{
+        display:none;position:absolute;left:4%;right:4%;top:64px;
+        padding:14px;flex-direction:column;align-items:stretch;
+        border:1px solid var(--line);border-radius:15px;background:#0a1726
+      }
+      .links.open{display:flex}
+      .job{grid-template-columns:1fr;gap:6px}
+      .quick{grid-template-columns:1fr}
+      h1{letter-spacing:-2px}
+      .hero{padding-top:58px}
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container nav">
+    <a href="#home" class="brand">Mahamudul<b>.</b></a>
+    <button class="menu" id="menuBtn">Menu</button>
+    <nav class="links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#resume">CV</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <div class="status"><i></i> Open to entry-level CSE, software and technical opportunities</div>
+      <h1>Md. Mahamudul <span class="accent">Hasan</span></h1>
+      <p>
+        Computer Science and Engineering professional with hands-on experience in software development,
+        IT support, robotics, AI and image processing, GIS and technical operations.
+        I enjoy solving practical problems, learning new systems and building reliable technical solutions.
+      </p>
+
+      <div class="buttons">
+        <a class="btn primary" href="#projects">View My Work</a>
+        <a class="btn" href="#resume">Download CV</a>
+        <a class="btn" href="mailto:mdmahamudulhasanmhs@gmail.com">Contact Me</a>
+      </div>
+    </div>
+
+    <aside class="profile-card">
+      <div class="photo">
+        <img src="profile.jpg" alt="Md. Mahamudul Hasan">
+      </div>
+      <div class="quick">
+        <div><small>Degree</small><strong>B.Sc. in CSE</strong></div>
+        <div><small>CGPA</small><strong>3.05 / 4.00</strong></div>
+        <div><small>Location</small><strong>Bangladesh</strong></div>
+        <div><small>Age</small><strong>25</strong></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="head">
+      <h2>About Me</h2>
+      <p>
+        My background combines programming, IT support, robotics, AI, GIS, documentation,
+        technical teamwork and leadership in university technology events.
+      </p>
+    </div>
+    <div class="cards2">
+      <div class="card">
+        <h3>Software & Engineering</h3>
+        <p>
+          I work with Python, Java, C/C++, SQL, Flask, REST APIs, databases, OpenCV,
+          embedded platforms and practical robotics projects. I am comfortable with debugging,
+          testing and system integration.
+        </p>
+      </div>
+      <div class="card">
+        <h3>IT & Technical Operations</h3>
+        <p>
+          I have hands-on experience with Windows troubleshooting, user support, Microsoft 365,
+          lab coordination, technical documentation and day-to-day IT operations.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <div class="head">
+      <h2>Technical Skills</h2>
+      <p>A practical toolkit covering software, support, data, GIS and engineering platforms.</p>
+    </div>
+    <div class="card">
+      <div class="skills">
+        <span class="skill">Python</span>
+        <span class="skill">Java</span>
+        <span class="skill">C</span>
+        <span class="skill">C++</span>
+        <span class="skill">SQL</span>
+        <span class="skill">Flask</span>
+        <span class="skill">REST API</span>
+        <span class="skill">MySQL</span>
+        <span class="skill">Firebase</span>
+        <span class="skill">PostgreSQL</span>
+        <span class="skill">Git / GitHub</span>
+        <span class="skill">Linux</span>
+        <span class="skill">Windows Troubleshooting</span>
+        <span class="skill">Microsoft 365</span>
+        <span class="skill">QGIS</span>
+        <span class="skill">OpenCV</span>
+        <span class="skill">NumPy</span>
+        <span class="skill">Pandas</span>
+        <span class="skill">Matplotlib</span>
+        <span class="skill">HTML5 / CSS3</span>
+        <span class="skill">React.js (Basic)</span>
+        <span class="skill">Arduino</span>
+        <span class="skill">Raspberry Pi</span>
+        <span class="skill">ESP32</span>
+        <span class="skill">Debugging</span>
+        <span class="skill">Problem Solving</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="container">
+    <div class="head">
+      <h2>Experience</h2>
+      <p>Practical experience across IT operations, lab support, fabrication and technical coordination.</p>
+    </div>
+
+    <div class="timeline">
+      <article class="job">
+        <div class="date">2023 — 2024</div>
+        <div>
+          <h3>IT Team Member — Arknetics Ltd.</h3>
+          <p>
+            Supported day-to-day IT operations, Windows and software troubleshooting,
+            user assistance and technical issue resolution while collaborating with team members.
+          </p>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="date">2025</div>
+        <div>
+          <h3>Student on Duty — Fab Lab, Independent University, Bangladesh</h3>
+          <p>
+            Supported lab sessions, guided students in basic robotics activities and assisted with
+            troubleshooting, documentation, technical coordination and user support.
+          </p>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="date">2025</div>
+        <div>
+          <h3>Fabrication Team Member — IUB BongoMarine</h3>
+          <p>
+            Contributed to fabrication, testing, troubleshooting and team coordination for an
+            autonomous underwater vehicle project associated with SAUVC 2025 in Singapore.
+          </p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <div class="head">
+      <h2>Selected Projects</h2>
+      <p>Projects that represent my interests in AI, software, robotics and practical automation.</p>
+    </div>
+
+    <div class="cards3">
+      <article class="card proj">
+        <div class="label">PROJECT 01</div>
+        <h3>AssistAI Companion Robot</h3>
+        <p>
+          Multilingual companion robot concept using computer vision for face recognition,
+          personalized identity recognition and human-robot interaction.
+        </p>
+        <div class="stack">
+          <span>Python</span><span>OpenCV</span><span>AI/ML</span><span>Robotics</span>
+        </div>
+      </article>
+
+      <article class="card proj">
+        <div class="label">PROJECT 02</div>
+        <h3>AI Student Anxiety Support Web App</h3>
+        <p>
+          Web application concept designed to support anxiety awareness and early guidance
+          for students through an accessible interface and AI-driven ideas.
+        </p>
+        <div class="stack">
+          <span>Python</span><span>Flask</span><span>React.js</span><span>HTML/CSS</span>
+        </div>
+      </article>
+
+      <article class="card proj">
+        <div class="label">PROJECT 03</div>
+        <h3>Fire Detection & Extinguishing System</h3>
+        <p>
+          Image-processing fire detection concept integrated with a wheel-based fire-ball
+          launcher response system using computer vision and automation logic.
+        </p>
+        <div class="stack">
+          <span>Python</span><span>OpenCV</span><span>C/C++</span><span>Automation</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="achievements">
+  <div class="container">
+    <div class="head">
+      <h2>Leadership & Achievements</h2>
+      <p>Competition results and leadership experience that demonstrate teamwork and practical engineering skills.</p>
+    </div>
+
+    <div class="cards2">
+      <div class="card achievement">
+        <div class="icon">🏆</div>
+        <div>
+          <h3>Robotics Competition Wins</h3>
+          <p>Winner in RC Car Race, Line Follower Robot competition and Robot Soccer competition.</p>
+        </div>
+      </div>
+
+      <div class="card achievement">
+        <div class="icon">⚙</div>
+        <div>
+          <h3>Head of Events — JUKTI, IUB</h3>
+          <p>
+            Managed IUB TechFest activities, seminars, workshops, logistics,
+            volunteer coordination and participant communication during 2024–2025.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="container">
+    <div class="head">
+      <h2>Education</h2>
+      <p>Academic background in Computer Science and Engineering.</p>
+    </div>
+
+    <div class="cards3">
+      <div class="card">
+        <h3>B.Sc. in Computer Science & Engineering</h3>
+        <p>Independent University, Bangladesh<br>2022–2026<br><strong>CGPA: 3.05 / 4.00</strong></p>
+      </div>
+      <div class="card">
+        <h3>Higher Secondary Certificate</h3>
+        <p>2020<br><strong>GPA: 5.00 / 5.00</strong></p>
+      </div>
+      <div class="card">
+        <h3>Secondary School Certificate</h3>
+        <p>2018<br><strong>GPA: 4.94 / 5.00</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="resume">
+  <div class="container">
+    <div class="head">
+      <h2>Choose My CV</h2>
+      <p>I keep two focused CV versions so recruiters can quickly see the skills most relevant to their vacancy.</p>
+    </div>
+
+    <div class="resume-panel">
+      <div class="resume-card">
+        <h3>CSE / Software / Technical Engineering CV</h3>
+        <p>
+          Best for Software Engineer, Junior Developer, Python, Backend, QA,
+          Robotics, IoT, Automation, GIS and general CSE roles.
+        </p>
+        <a class="btn primary" href="Md_Mahamudul_Hasan_CSE_Software_Engineering_CV.pdf" target="_blank">Download CSE CV</a>
+      </div>
+
+      <div class="resume-card">
+        <h3>IT / Technical Operations CV</h3>
+        <p>
+          Best for IT Support, L1 Support, Technical Support, Help Desk,
+          IT Operations and customer technical support roles.
+        </p>
+        <a class="btn primary" href="Md_Mahamudul_Hasan_IT_Technical_Operations_CV.pdf" target="_blank">Download IT CV</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="head">
+      <h2>Contact</h2>
+      <p>Open to entry-level opportunities, technical projects and professional collaboration.</p>
+    </div>
+
+    <div class="contact">
+      <div class="card">
+        <h3>Let’s connect</h3>
+        <p>
+          If you have an opportunity in software engineering, IT operations,
+          technical support, robotics, GIS or another CSE-related area, feel free to contact me.
+        </p>
+        <div class="buttons">
+          <a class="btn primary" href="mailto:mdmahamudulhasanmhs@gmail.com">Send Email</a>
+          <a class="btn" href="tel:+8801888604278">Call Me</a>
+        </div>
+      </div>
+
+      <div class="contact-list">
+        <a class="contact-item" href="mailto:mdmahamudulhasanmhs@gmail.com">
+          <small>Email</small>
+          mdmahamudulhasanmhs@gmail.com
+        </a>
+        <a class="contact-item" href="tel:+8801888604278">
+          <small>Phone</small>
+          01888604278
+        </a>
+        <a class="contact-item" href="https://github.com/MahamudulHasan95" target="_blank" rel="noopener">
+          <small>GitHub</small>
+          github.com/MahamudulHasan95
+        </a>
+        <a class="contact-item" href="https://www.linkedin.com/in/md-mahamudul-hasan-2ba452239/" target="_blank" rel="noopener">
+          <small>LinkedIn</small>
+          linkedin.com/in/md-mahamudul-hasan-2ba452239
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container foot">
+    <span>© <span id="year"></span> Md. Mahamudul Hasan</span>
+    <span>Computer Science & Engineering Portfolio</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  const menuBtn = document.getElementById("menuBtn");
+  const navLinks = document.getElementById("navLinks");
+
+  menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("open");
+  });
+
+  document.querySelectorAll("#navLinks a").forEach(link => {
+    link.addEventListener("click", () => navLinks.classList.remove("open"));
+  });
+</script>
+
+</body>
+</html>
