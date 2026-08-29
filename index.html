@@ -126,6 +126,7 @@
     .head p{max-width:620px;color:var(--muted);margin:0}
     .cards2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
     .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
     .card{
       border:1px solid var(--line);
       border-radius:19px;padding:23px;
@@ -156,6 +157,7 @@
       font-size:.72rem;border-radius:8px;padding:5px 7px;
       background:rgba(255,255,255,.045);color:#cfdae8
     }
+    .project-action{margin-top:16px}
     .achievement{display:flex;gap:13px}
     .icon{
       width:39px;height:39px;flex:0 0 39px;
@@ -187,7 +189,7 @@
     }
     .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
     @media(max-width:920px){
-      .hero-grid,.cards3,.contact,.resume-panel{grid-template-columns:1fr}
+      .hero-grid,.cards3,.projects-grid,.contact,.resume-panel{grid-template-columns:1fr}
       .cards2{grid-template-columns:1fr}
       .profile-card{max-width:440px}
       .head{align-items:flex-start;flex-direction:column}
@@ -264,7 +266,7 @@
     <div class="head">
       <h2>About Me</h2>
       <p>
-        My background combines programming, IT support, robotics, AI, GIS, documentation,
+        My background combines programming, user-centered design, IT support, robotics, AI, GIS, documentation,
         technical teamwork and leadership in university technology events.
       </p>
     </div>
@@ -311,6 +313,9 @@
         <span class="skill">Windows Troubleshooting</span>
         <span class="skill">Microsoft 365</span>
         <span class="skill">QGIS</span>
+        <span class="skill">User-Centered Design</span>
+        <span class="skill">Requirements Analysis</span>
+        <span class="skill">Usability Evaluation</span>
         <span class="skill">OpenCV</span>
         <span class="skill">NumPy</span>
         <span class="skill">Pandas</span>
@@ -375,12 +380,28 @@
   <div class="container">
     <div class="head">
       <h2>Selected Projects</h2>
-      <p>Projects that represent my interests in AI, software, robotics and practical automation.</p>
+      <p>Projects that represent my interests in user-centered software, AI, robotics and practical automation.</p>
     </div>
 
-    <div class="cards3">
+    <div class="projects-grid">
       <article class="card proj">
-        <div class="label">PROJECT 01</div>
+        <div class="label">PROJECT 01 · HCI / USER-CENTERED DESIGN</div>
+        <h3>MediFinder BD</h3>
+        <p>
+          A user-centered web prototype that connects medicine seekers with nearby pharmacies for medicine availability,
+          multi-medicine matching and reservation while supporting local pharmacies with digital inventory, shelf/box location
+          and near-expiry tracking. The design was informed by pharmacy field investigation and a 70-participant user survey.
+        </p>
+        <div class="stack">
+          <span>HCI</span><span>User-Centered Design</span><span>Requirements</span><span>Inventory Management</span>
+        </div>
+        <div class="project-action">
+          <a class="btn" href="MediFinder_BD_Project_Paper.pdf" target="_blank">View Project Paper</a>
+        </div>
+      </article>
+
+      <article class="card proj">
+        <div class="label">PROJECT 02</div>
         <h3>AssistAI Companion Robot</h3>
         <p>
           Multilingual companion robot concept using computer vision for face recognition,
@@ -392,7 +413,7 @@
       </article>
 
       <article class="card proj">
-        <div class="label">PROJECT 02</div>
+        <div class="label">PROJECT 03</div>
         <h3>AI Student Anxiety Support Web App</h3>
         <p>
           Web application concept designed to support anxiety awareness and early guidance
@@ -404,7 +425,7 @@
       </article>
 
       <article class="card proj">
-        <div class="label">PROJECT 03</div>
+        <div class="label">PROJECT 04</div>
         <h3>Fire Detection & Extinguishing System</h3>
         <p>
           Image-processing fire detection concept integrated with a wheel-based fire-ball
